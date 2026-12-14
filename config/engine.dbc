@@ -1,0 +1,8 @@
+VERSION ""
+
+BO_ 291 EngineSpeed: 8 Engine
+ SG_ Speed : 0|16@1+ (1,0) [0|65535] "rpm"
+BO_ 291 GearPos: 8 TCU
+ SG_ Gear : 0|8@1+ (1,0) [0|7] ""
+BO_ 292 Temp: 8 ECU
+ SG_ Coolant : 0|72@1+ (1,0) [0|0] "C"
