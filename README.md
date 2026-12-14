@@ -1,6 +1,6 @@
 # dbcshadow
 
-****两个 DBC 文件里同一个 CAN ID 定义了不同信号——刷进去谁说了算？dbcshadow 静态解析 DBC，把同 ID 冲突、重复信号名、超范围长度逐条点名。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**两个 DBC 文件里同一个 CAN ID 定义了不同信号——刷进去谁说了算？dbcshadow 静态解析 DBC，把同 ID 冲突、重复信号名、超范围长度逐条点名。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
