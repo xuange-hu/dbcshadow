@@ -29,6 +29,7 @@ def audit_text(text: str, source: str = "engine.dbc") -> Report:
     findings = []
     id_line = {}
     name_line = {}
+    seen_names = {}
     current_msg = ""
     msg_signals = {}
     for i, raw in enumerate(text.splitlines(), 1):
@@ -41,8 +42,9 @@ def audit_text(text: str, source: str = "engine.dbc") -> Report:
             else:
                 id_line[cid] = i
                 name_line[cid] = name
-            if name in {v[0] for v in name_line.values()} and cid != [k for k, v in name_line.items() if v[0] == name][0]:
+            if name in seen_names and seen_names[name] != cid:
                 findings.append(make(RULE_BY_ID, source, i, "DS002", f"name={name} reused"))
+            seen_names.setdefault(name, cid)
             current_msg = name
             msg_signals.setdefault(current_msg, set())
             continue
