@@ -6,20 +6,22 @@
 
 ```bash
 cd dbcshadow
-python -m pip install -e .
+python -m pip install "dbcshadow @ git+https://github.com/xuange-hu/dbcshadow@v1"
 python -m dbcshadow --dbc config/engine.dbc
 python -m dbcshadow --dbc config/engine.dbc --format json
 python -m dbcshadow --dbc config/engine.dbc --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 dbcshadow report
-  scanned   : 6
+  scanned   : 8
   findings  : 2
-  [critical  ] DS001 engine.dbc:2 duplicate CAN id conflict
-             evidence: id=0x123 signals differ from line 1
+  [critical] DS001 engine.dbc:5 duplicate CAN id conflict
+             evidence: id=0x123 conflicts with line 3
+  [high    ] DS003 engine.dbc:8 signal bit overflow
+             evidence: Coolant 0+72 > 64
 ```
 
 ## 规则表
